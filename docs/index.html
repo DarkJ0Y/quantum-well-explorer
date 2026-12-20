@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive 1D, 2D, and 3D quantum well simulator.">
+  <title>Quantum Well Explorer</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Quantum Well Explorer</h1>
+        <p>See how an applied voltage changes electron energy and probability.</p>
+      </div>
+      <a href="https://github.com/DarkJ0Y/quantum-well-explorer">GitHub source</a>
+    </header>
+
+    <nav role="tablist" aria-label="Well dimensions">
+      <button id="tab-1" type="button" role="tab" aria-controls="simulation" aria-selected="true">1D Well</button>
+      <button id="tab-2" type="button" role="tab" aria-controls="simulation" aria-selected="false" tabindex="-1">2D Well</button>
+      <button id="tab-3" type="button" role="tab" aria-controls="simulation" aria-selected="false" tabindex="-1">3D Well</button>
+    </nav>
+
+    <section id="simulation" class="workspace" role="tabpanel" aria-labelledby="tab-1">
+      <aside aria-labelledby="parameters">
+        <h2 id="parameters">Well parameters</h2>
+        <label for="bias">Applied bias <span>V</span></label>
+        <input id="bias" type="number" min="-5" max="5" step="0.05" value="0.75">
+        <input id="bias-slider" type="range" min="-5" max="5" step="0.05" value="0.75" aria-label="Applied bias in volts">
+        <label for="width">Well width <span>nm</span></label>
+        <input id="width" type="number" min="1" max="15" step="0.1" value="4">
+        <label for="walls">Boundary</label>
+        <select id="walls"><option value="finite">Finite barriers</option><option value="hard">Hard walls</option></select>
+        <div id="barrier-control">
+          <label for="barrier">Barrier per axis <span>eV</span></label>
+          <input id="barrier" type="number" min="0.1" max="10" step="0.1" value="1.5">
+        </div>
+        <fieldset><legend>State indices</legend>
+          <div class="modes">
+            <label>x <select id="mode-x" aria-label="x state"></select></label>
+            <label id="mode-y-control" hidden>y <select id="mode-y" aria-label="y state"></select></label>
+            <label id="mode-z-control" hidden>z <select id="mode-z" aria-label="z state"></select></label>
+          </div>
+        </fieldset>
+        <button type="button" id="animate" aria-pressed="false">Play superposition</button>
+      </aside>
+
+      <section class="plot" aria-labelledby="plot-title">
+        <div class="plot-header">
+          <div>
+            <h2 id="plot-title">Probability density</h2>
+            <p id="energy" aria-live="polite"></p>
+          </div>
+          <div class="views" role="group" aria-label="Plot quantity">
+            <button id="show-density" type="button" aria-pressed="true">Density</button>
+            <button id="show-potential" type="button" aria-pressed="false">Potential</button>
+          </div>
+        </div>
+        <canvas id="plot" role="img" aria-label="Plot of the selected quantum well"></canvas>
+        <div id="rotation" hidden>
+          <label for="angle">Rotate 3D view</label>
+          <input id="angle" type="range" min="-180" max="180" value="-35">
+        </div>
+        <div class="legend" id="legend">
+          <span id="scale-low"></span><span class="ramp" aria-hidden="true"></span><span id="scale-high"></span>
+        </div>
+        <p id="plot-note"></p>
+      </section>
+    </section>
+
+    <details>
+      <summary>About the model</summary>
+      <p>The simulator solves the time-independent Schrödinger equation for an electron on a finite-difference grid. It models a separable square or cubic well with the voltage applied along x. The electron’s potential energy rises by the entered bias in eV from the left edge of the well to the right edge. Finite barrier terms add at edges and corners.</p>
+      <p>The animation mixes two eigenstates with equal weights and slows the relative phase for display. A single eigenstate has a stationary probability density. Finite wells use hard boundaries at the outer edge of the numerical domain, so high-energy states can extend into the surrounding region.</p>
+    </details>
+  </main>
+</body>
+</html>
